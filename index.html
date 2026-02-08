@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Living Loving Team | Tampa Bay's Premier Real Estate Team</title>
+<meta name="description" content="Tampa Bay real estate team with 25+ years of combined experience. Cristy Holt, Kaitlin Brennan, Kisha Linebaugh — Clients First, always.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --sand: #f5f0e8;
+  --sand-light: #faf8f3;
+  --ocean: #1a5c6b;
+  --ocean-deep: #0e3d48;
+  --ocean-light: #2a8a9e;
+  --coral: #e8734a;
+  --coral-soft: #f09070;
+  --warm-white: #fefcf9;
+  --charcoal: #2c2c2c;
+  --text: #3a3a3a;
+  --text-light: #6b6b6b;
+  --border: #e5e0d8;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', -apple-system, sans-serif;
+  color: var(--text);
+  background: var(--warm-white);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Typography ── */
+h1, h2, h3, h4 { font-family: 'Playfair Display', Georgia, serif; font-weight: 500; line-height: 1.2; }
+h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); }
+h2 { font-size: clamp(2rem, 4vw, 3rem); }
+h3 { font-size: clamp(1.25rem, 2vw, 1.5rem); }
+
+.accent { color: var(--coral); }
+.label {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--ocean-light);
+}
+
+/* ── Layout ── */
+.container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+section { padding: 6rem 0; }
+
+/* ── Buttons ── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1rem 2rem;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-decoration: none;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  border: none;
+}
+.btn-primary {
+  background: var(--coral);
+  color: white;
+}
+.btn-primary:hover { background: var(--coral-soft); transform: translateY(-1px); }
+.btn-outline {
+  background: transparent;
+  color: var(--ocean);
+  border: 2px solid var(--ocean);
+}
+.btn-outline:hover { background: var(--ocean); color: white; }
+.btn-white {
+  background: white;
+  color: var(--ocean-deep);
+}
+.btn-white:hover { background: var(--sand); }
+
+/* ── Navigation ── */
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  padding: 1.25rem 0;
+  transition: all 0.3s ease;
+}
+nav.scrolled {
+  background: rgba(255, 252, 249, 0.95);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 1px 20px rgba(0,0,0,0.06);
+  padding: 0.75rem 0;
+}
+nav .container { display: flex; justify-content: space-between; align-items: center; }
+.nav-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: white;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+nav.scrolled .nav-logo { color: var(--ocean-deep); }
+.nav-links { display: flex; gap: 2rem; align-items: center; list-style: none; }
+.nav-links a {
+  color: rgba(255,255,255,0.85);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+nav.scrolled .nav-links a { color: var(--text); }
+.nav-links a:hover { color: var(--coral); }
+.nav-cta {
+  background: var(--coral) !important;
+  color: white !important;
+  padding: 0.6rem 1.4rem;
+  border-radius: 4px;
+}
+.nav-cta:hover { background: var(--coral-soft) !important; }
+.mobile-toggle { display: none; background: none; border: none; cursor: pointer; }
+.mobile-toggle span { display: block; width: 24px; height: 2px; background: white; margin: 5px 0; transition: all 0.3s; }
+nav.scrolled .mobile-toggle span { background: var(--charcoal); }
+
+/* ── Hero ── */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  background: linear-gradient(135deg, var(--ocean-deep) 0%, var(--ocean) 40%, var(--ocean-light) 100%);
+  overflow: hidden;
+  padding: 0;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 20% 80%, rgba(232, 115, 74, 0.15) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 20%, rgba(42, 138, 158, 0.2) 0%, transparent 60%);
+}
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+.hero-content { color: white; }
+.hero-content .label { color: var(--coral-soft); margin-bottom: 1.5rem; display: block; }
+.hero-content h1 { margin-bottom: 1.5rem; }
+.hero-content p {
+  font-size: 1.15rem;
+  line-height: 1.8;
+  color: rgba(255,255,255,0.8);
+  max-width: 480px;
+  margin-bottom: 2.5rem;
+}
+.hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+.hero-visual {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.hero-image-placeholder {
+  width: 100%;
+  max-width: 480px;
+  aspect-ratio: 4/5;
+  background: linear-gradient(145deg, rgba(255,255,255,0.08), rgba(255,255,255,0.03));
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255,255,255,0.4);
+  font-size: 0.85rem;
+  text-align: center;
+  padding: 2rem;
+  backdrop-filter: blur(4px);
+}
+.hero-image-placeholder .placeholder-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+.hero-stats {
+  display: flex;
+  gap: 3rem;
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(255,255,255,0.15);
+}
+.hero-stat strong {
+  display: block;
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  color: white;
+}
+.hero-stat span {
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.5);
+  letter-spacing: 0.05em;
+}
+
+/* ── Philosophy Band ── */
+.philosophy {
+  background: var(--sand);
+  padding: 5rem 0;
+  text-align: center;
+}
+.philosophy h2 { max-width: 700px; margin: 0 auto 1.5rem; }
+.philosophy p { max-width: 600px; margin: 0 auto; color: var(--text-light); font-size: 1.1rem; }
+
+/* ── Team ── */
+.team { background: var(--warm-white); }
+.section-header { text-align: center; margin-bottom: 4rem; }
+.section-header .label { display: block; margin-bottom: 0.75rem; }
+.section-header p { max-width: 550px; margin: 1rem auto 0; color: var(--text-light); }
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+}
+.team-card {
+  text-align: center;
+  padding: 2rem 1rem;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+}
+.team-card:hover { transform: translateY(-4px); background: var(--sand-light); }
+.team-photo {
+  width: 180px;
+  height: 220px;
+  margin: 0 auto 1.5rem;
+  background: linear-gradient(145deg, var(--sand), #e8e0d4);
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-light);
+  font-size: 0.75rem;
+}
+.team-photo .placeholder-icon { font-size: 2rem; margin-bottom: 0.5rem; }
+.team-card h3 { margin-bottom: 0.25rem; }
+.team-card .role { color: var(--coral); font-size: 0.85rem; font-weight: 500; margin-bottom: 0.25rem; }
+.team-card .license { color: var(--text-light); font-size: 0.75rem; }
+
+/* ── Services ── */
+.services { background: var(--sand-light); }
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+.service-card {
+  background: white;
+  padding: 2.5rem;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  transition: all 0.3s ease;
+}
+.service-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.06); }
+.service-icon {
+  width: 56px;
+  height: 56px;
+  background: linear-gradient(135deg, var(--ocean), var(--ocean-light));
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+.service-card h3 { margin-bottom: 0.75rem; }
+.service-card p { color: var(--text-light); font-size: 0.95rem; }
+
+/* ── Testimonials ── */
+.testimonials { background: var(--ocean-deep); color: white; }
+.testimonials .section-header h2 { color: white; }
+.testimonials .section-header p { color: rgba(255,255,255,0.6); }
+.testimonials .label { color: var(--coral-soft); }
+.testimonial-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+.testimonial-card {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 12px;
+  padding: 2.5rem;
+  transition: all 0.3s ease;
+}
+.testimonial-card:hover { background: rgba(255,255,255,0.08); transform: translateY(-2px); }
+.stars { color: var(--coral-soft); margin-bottom: 1rem; letter-spacing: 0.1em; }
+.testimonial-card blockquote {
+  font-style: italic;
+  color: rgba(255,255,255,0.8);
+  line-height: 1.7;
+  margin-bottom: 1.5rem;
+  font-size: 0.95rem;
+}
+.testimonial-author { font-weight: 600; font-size: 0.9rem; }
+.testimonial-detail { color: rgba(255,255,255,0.4); font-size: 0.8rem; }
+
+/* ── Areas ── */
+.areas { background: var(--warm-white); }
+.areas-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+  margin-top: 3rem;
+}
+.area-card {
+  position: relative;
+  aspect-ratio: 3/4;
+  border-radius: 12px;
+  overflow: hidden;
+  background: linear-gradient(145deg, var(--ocean), var(--ocean-deep));
+  display: flex;
+  align-items: flex-end;
+  padding: 1.5rem;
+  color: white;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+.area-card:hover { transform: translateY(-4px); }
+.area-card h3 { font-size: 1.15rem; position: relative; z-index: 1; }
+.area-card span { font-size: 0.8rem; opacity: 0.7; position: relative; z-index: 1; }
+.area-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.5), transparent);
+}
+
+/* ── CTA ── */
+.cta {
+  background: linear-gradient(135deg, var(--ocean-deep), var(--ocean));
+  color: white;
+  text-align: center;
+  padding: 6rem 0;
+}
+.cta h2 { margin-bottom: 1rem; }
+.cta p {
+  max-width: 500px;
+  margin: 0 auto 2.5rem;
+  color: rgba(255,255,255,0.7);
+  font-size: 1.1rem;
+}
+.cta-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+/* ── Footer ── */
+footer {
+  background: #0a2a32;
+  color: rgba(255,255,255,0.6);
+  padding: 4rem 0 2rem;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 3rem;
+  margin-bottom: 3rem;
+}
+.footer-brand .nav-logo { color: white; display: inline-block; margin-bottom: 1rem; }
+.footer-brand p { font-size: 0.9rem; line-height: 1.7; max-width: 300px; }
+footer h4 {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: white;
+  margin-bottom: 1rem;
+}
+footer ul { list-style: none; }
+footer li { margin-bottom: 0.5rem; }
+footer a { color: rgba(255,255,255,0.6); text-decoration: none; font-size: 0.9rem; transition: color 0.3s; }
+footer a:hover { color: var(--coral-soft); }
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.08);
+  padding-top: 2rem;
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+}
+.footer-bottom a { margin-left: 1.5rem; }
+
+/* ── Responsive ── */
+@media (max-width: 1024px) {
+  .hero-grid { grid-template-columns: 1fr; text-align: center; }
+  .hero-content p { margin-left: auto; margin-right: auto; }
+  .hero-actions { justify-content: center; }
+  .hero-stats { justify-content: center; }
+  .hero-visual { display: none; }
+  .team-grid { grid-template-columns: repeat(2, 1fr); }
+  .services-grid { grid-template-columns: repeat(2, 1fr); }
+  .testimonial-grid { grid-template-columns: 1fr; }
+  .areas-grid { grid-template-columns: repeat(2, 1fr); }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 640px) {
+  section { padding: 4rem 0; }
+  .container { padding: 0 1.25rem; }
+  .team-grid { grid-template-columns: 1fr; }
+  .services-grid { grid-template-columns: 1fr; }
+  .areas-grid { grid-template-columns: 1fr 1fr; }
+  .hero-stats { gap: 1.5rem; flex-wrap: wrap; }
+  .nav-links { display: none; }
+  .nav-links.active {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: white;
+    padding: 2rem;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+  }
+  .nav-links.active a { color: var(--text) !important; }
+  .mobile-toggle { display: block; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .footer-bottom { flex-direction: column; gap: 0.5rem; text-align: center; }
+  .footer-bottom a { margin-left: 0; }
+}
+
+/* ── Animations ── */
+.fade-up {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.fade-up.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav id="navbar">
+  <div class="container">
+    <a href="#" class="nav-logo">Living Loving Team</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#team">Team</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#testimonials">Reviews</a></li>
+      <li><a href="#areas">Areas</a></li>
+      <li><a href="#contact" class="nav-cta">Get in Touch</a></li>
+    </ul>
+    <button class="mobile-toggle" onclick="document.getElementById('navLinks').classList.toggle('active')" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div class="hero-content">
+        <span class="label">Tampa Bay Real Estate</span>
+        <h1>Your home story <br>starts <em class="accent">here.</em></h1>
+        <p>We're the Living Loving Team — Tampa Bay agents who put relationships first, negotiate fiercely, and make the process feel less like a transaction and more like a celebration.</p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-primary">Start a Conversation →</a>
+          <a href="#team" class="btn btn-outline" style="border-color:rgba(255,255,255,0.3);color:white;">Meet the Team</a>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <strong>25+</strong>
+            <span>Years combined experience</span>
+          </div>
+          <div class="hero-stat">
+            <strong>500+</strong>
+            <span>Families helped</span>
+          </div>
+          <div class="hero-stat">
+            <strong>98%</strong>
+            <span>Client satisfaction</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-image-placeholder">
+          <div class="placeholder-icon">📸</div>
+          <strong>Team Photo</strong>
+          <span style="margin-top:0.5rem;">All four team members, casual/professional,<br>Tampa waterfront or downtown backdrop</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Philosophy -->
+<section class="philosophy" id="about">
+  <div class="container fade-up">
+    <span class="label">Our Philosophy</span>
+    <h2>Clients first. <br><em>Always.</em></h2>
+    <p>We keep you fully informed, lead with patience and understanding, and tailor everything to your unique situation. Buying or selling — we take the stress out and put the joy back in.</p>
+  </div>
+</section>
+
+<!-- Team -->
+<section class="team" id="team">
+  <div class="container">
+    <div class="section-header fade-up">
+      <span class="label">Meet the Team</span>
+      <h2>People who genuinely <em>love</em> what they do.</h2>
+      <p>We're not a faceless brokerage. We're four people who care deeply about Tampa Bay and the families who call it home.</p>
+    </div>
+    <div class="team-grid">
+      <div class="team-card fade-up">
+        <div class="team-photo">
+          <div class="placeholder-icon">👩‍💼</div>
+          Cristy Holt<br>Professional headshot
+        </div>
+        <h3>Cristy Holt</h3>
+        <div class="role">Principal Agent</div>
+        <div class="license">DRE #3310309</div>
+      </div>
+      <div class="team-card fade-up">
+        <div class="team-photo">
+          <div class="placeholder-icon">👩‍💼</div>
+          Kaitlin Brennan<br>Professional headshot
+        </div>
+        <h3>Kaitlin Brennan</h3>
+        <div class="role">Principal Agent</div>
+        <div class="license">DRE #3386731</div>
+      </div>
+      <div class="team-card fade-up">
+        <div class="team-photo">
+          <div class="placeholder-icon">👩‍💼</div>
+          Kisha Linebaugh<br>Professional headshot
+        </div>
+        <h3>Kisha Linebaugh</h3>
+        <div class="role">Principal Agent</div>
+        <div class="license">DRE #3302397</div>
+      </div>
+      <div class="team-card fade-up">
+        <div class="team-photo">
+          <div class="placeholder-icon">👨‍💼</div>
+          Nicola Niola<br>Professional headshot
+        </div>
+        <h3>Nicola Niola</h3>
+        <div class="role">Director of Operations</div>
+        <div class="license">&nbsp;</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Services -->
+<section class="services" id="services">
+  <div class="container">
+    <div class="section-header fade-up">
+      <span class="label">What We Do</span>
+      <h2>Full-service, <em>zero</em> stress.</h2>
+    </div>
+    <div class="services-grid">
+      <div class="service-card fade-up">
+        <div class="service-icon">🏡</div>
+        <h3>Buying</h3>
+        <p>From dream home wishlists to closing day champagne. We handle the search, negotiations, inspections, and everything in between — so you can focus on picking paint colors.</p>
+      </div>
+      <div class="service-card fade-up">
+        <div class="service-icon">📈</div>
+        <h3>Selling</h3>
+        <p>Strategic pricing, professional staging guidance, and marketing that actually works. We don't just list your home — we launch it. Average days on market? Let's just say we move fast.</p>
+      </div>
+      <div class="service-card fade-up">
+        <div class="service-icon">🔑</div>
+        <h3>First-Time Buyers</h3>
+        <p>Nervous? Don't be. We've guided hundreds of first-time buyers through every step. We'll explain the jargon, protect your interests, and make sure you actually enjoy the process.</p>
+      </div>
+      <div class="service-card fade-up">
+        <div class="service-icon">💰</div>
+        <h3>Investment Properties</h3>
+        <p>Tampa Bay's market is hot — and we know where the opportunities are. Cap rates, rental analysis, and neighborhood insights that go way beyond Zillow estimates.</p>
+      </div>
+      <div class="service-card fade-up">
+        <div class="service-icon">🏖️</div>
+        <h3>Relocation</h3>
+        <p>Moving to Tampa Bay? Welcome! We'll be your guide to neighborhoods, schools, commutes, and the best local spots. Consider us your built-in local friends.</p>
+      </div>
+      <div class="service-card fade-up">
+        <div class="service-icon">📋</div>
+        <h3>Market Analysis</h3>
+        <p>Curious what your home is worth? Want to understand a neighborhood's trajectory? We provide detailed, honest market analysis — no strings attached.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section class="testimonials" id="testimonials">
+  <div class="container">
+    <div class="section-header fade-up">
+      <span class="label">Client Love</span>
+      <h2>Don't take our word for it.</h2>
+      <p>Real stories from real families we've helped find home.</p>
+    </div>
+    <div class="testimonial-grid">
+      <div class="testimonial-card fade-up">
+        <div class="stars">★★★★★</div>
+        <blockquote>"You can not go wrong with The Living Loving Team! Right since we talked to them we clicked and they made sure that all our checkboxes were considered for our search. They found us our dream home and made the entire process seamless."</blockquote>
+        <div class="testimonial-author">Tiffany O.</div>
+        <div class="testimonial-detail">Home Buyer · Tampa</div>
+      </div>
+      <div class="testimonial-card fade-up">
+        <div class="stars">★★★★★</div>
+        <blockquote>"I was referred to Kisha through a very trusted friend and could not be happier. The ladies held my hand, kept my spirits up, answered every question with patience and honesty. They truly made me feel like family."</blockquote>
+        <div class="testimonial-author">Chet A.</div>
+        <div class="testimonial-detail">Home Buyer · St. Petersburg</div>
+      </div>
+      <div class="testimonial-card fade-up">
+        <div class="stars">★★★★★</div>
+        <blockquote>"We absolutely loved working with Kaitlin and the rest of the Living Loving Team. We selected them to sell our house in Clearwater and were impressed with their energy and ideas for getting the most for our home. Highly recommend!"</blockquote>
+        <div class="testimonial-author">The Hendersons</div>
+        <div class="testimonial-detail">Home Seller · Clearwater</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Areas -->
+<section class="areas" id="areas">
+  <div class="container">
+    <div class="section-header fade-up">
+      <span class="label">Where We Work</span>
+      <h2>Tampa Bay is <em>our</em> backyard.</h2>
+      <p>From downtown Tampa to the Gulf beaches — we know every neighborhood, every school zone, every hidden gem.</p>
+    </div>
+    <div class="areas-grid fade-up">
+      <div class="area-card" style="background:linear-gradient(145deg, #1a5c6b, #2a8a9e);">
+        <div>
+          <h3>Tampa</h3>
+          <span>South Tampa · Seminole Heights · Hyde Park</span>
+        </div>
+      </div>
+      <div class="area-card" style="background:linear-gradient(145deg, #0e3d48, #1a5c6b);">
+        <div>
+          <h3>St. Petersburg</h3>
+          <span>Downtown · Old Northeast · Gulfport</span>
+        </div>
+      </div>
+      <div class="area-card" style="background:linear-gradient(145deg, #2a8a9e, #1a5c6b);">
+        <div>
+          <h3>Clearwater</h3>
+          <span>Clearwater Beach · Safety Harbor · Dunedin</span>
+        </div>
+      </div>
+      <div class="area-card" style="background:linear-gradient(145deg, #1a5c6b, #0e3d48);">
+        <div>
+          <h3>Surrounding Areas</h3>
+          <span>Largo · Pinellas Park · Wesley Chapel</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta" id="contact">
+  <div class="container fade-up">
+    <span class="label" style="color:var(--coral-soft);">Ready?</span>
+    <h2>Let's find your place <br>in Tampa Bay.</h2>
+    <p>Whether you're buying, selling, or just dreaming — we'd love to hear from you. No pressure, no pitch. Just a conversation.</p>
+    <div class="cta-actions">
+      <a href="tel:+18135551234" class="btn btn-primary">📞 Call Us</a>
+      <a href="mailto:hello@livinglovingteam.com" class="btn btn-white">✉️ Email Us</a>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="nav-logo">Living Loving Team</a>
+        <p>Tampa Bay's premier real estate team. 25+ years of combined experience helping families find home.</p>
+      </div>
+      <div>
+        <h4>Navigate</h4>
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#team">Team</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#testimonials">Reviews</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Areas</h4>
+        <ul>
+          <li><a href="#areas">Tampa</a></li>
+          <li><a href="#areas">St. Petersburg</a></li>
+          <li><a href="#areas">Clearwater</a></li>
+          <li><a href="#areas">Surrounding</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Connect</h4>
+        <ul>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">Facebook</a></li>
+          <li><a href="mailto:hello@livinglovingteam.com">Email</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Living Loving Team. All rights reserved.</span>
+      <div>
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Navbar scroll
+const nav = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// Scroll animations
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+// Smooth scroll for nav links
+document.querySelectorAll('a[href^="#"]').forEach(link => {
+  link.addEventListener('click', (e) => {
+    e.preventDefault();
+    const target = document.querySelector(link.getAttribute('href'));
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      document.getElementById('navLinks').classList.remove('active');
+    }
+  });
+});
+</script>
+
+</body>
+</html>
